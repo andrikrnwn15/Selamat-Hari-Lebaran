@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <title>Selamat Hari Raya Idul Fitri</title>
+
+    <link href='https://fonts.googleapis.com/css?family=Raleway:500,400,300,200,100' rel='stylesheet'>
+</head>
+
+<body>
+
+<canvas class="container" id="container"></canvas>
+
+<div class="content text-center">
+    <h1>
+        <div id="jam"></div>
+
+        <p class="lead mt-2">
+            بسم الله الرحمن الرحيم
+        </p>
+
+        <div class="intro">Selamat Hari Raya Idul Fitri 1 Syawal 1447 H</div>
+
+        <a class="typewrite"
+           data-period="2000"
+           data-type='[ "Saya Andri Kurniawan Mengucapkan", "Minal Aidin Wal Faidzin", "Mohon Maaf Lahir dan Batin"]'>
+            <span class="wrap"></span>
+        </a>
+
+        <blockquote class="blockquote mt-3">
+            <p class="quote mb-0 small">
+                Hari ini kurendahkan diriku, kulupakan kesombonganku, kutundukkan kepalaku,
+                lalu kududuk terpaku di depan jendela hatimu, menanti pintu maafmu,
+                terbuka untukku. Selamat Hari Raya Idul Fitri, Mohon maaf lahir dan batin.
+            </p>
+            <footer class="blockquote-footer">Anonim</footer>
+        </blockquote>
+    </h1>
+</div>
+
+<!-- Blur effect -->
+<div class="blur blurTop"><canvas id="blurCanvasTop"></canvas></div>
+<div class="blur blurBottom"><canvas id="blurCanvasBottom"></canvas></div>
+
+<!-- 🎵 AUDIO AUTO PLAY -->
+<audio id="bgMusic" autoplay loop muted>
+    <source src="SELOKA HARI RAYA COVER  GUITAR INSTRUMENT VERSION.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🔘 BUTTON (TETAP ADA, ga diubah) -->
+<button id="musicBtn"
+style="position: fixed; bottom: 20px; right: 20px; z-index:999;
+background: white; border: none; padding: 10px 15px; border-radius: 20px; font-weight: bold;">
+    ▶ Play Music
+</button>
+
+<!-- JS LIB -->
+<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+
+<!-- SCRIPT UTAMA -->
+<script src="script.js"></script>
+
+<!-- 🎵 AUDIO CONTROL + AUTO PLAY FIX -->
+<script>
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("musicBtn");
+
+// AUTO PLAY LANGSUNG
+window.addEventListener("load", () => {
+    music.volume = 0.3;
+    music.muted = false;
+
+    music.play().catch(() => {
+        console.log("Autoplay diblok browser");
+    });
+});
+
+// fallback kalau browser ngeblok
+document.addEventListener("click", () => {
+    music.play();
+}, { once: true });
+
+// tombol tetap bisa dipakai
+btn.addEventListener("click", () => {
+    if (music.paused) {
+        music.play();
+        btn.innerText = "⏸ Pause";
+    } else {
+        music.pause();
+        btn.innerText = "▶ Play Music";
+    }
+});
+</script>
+
+</body>
+</html>
